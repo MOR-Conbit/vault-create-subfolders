@@ -1,4 +1,5 @@
-﻿/*=====================================================================
+﻿/* Modified from Autodesk Vault API code samples, original notice below:
+/*=====================================================================
   
   This file is part of the Autodesk Vault API Code Samples.
 
@@ -21,52 +22,22 @@ namespace CONBIT.CreateProjectFolder
     [XmlRoot("settings")]
     public class Settings
     {
-        [XmlElement("SettingName")]
-        public string mSettingName;
-
-        #region for future use
-        //[XmlElement("OutputPath")]
-        //public string mOutPutPath;
-        #endregion for future use
-
-        private Settings()
-        {
-
-        }
-
-        public void Save()
-        {
-            try
-            {
-                string codeFolder = Util.GetAssemblyPath();
-                string xmlPath = Path.Combine(codeFolder, "Settings.xml");
-
-                using (System.IO.StreamWriter writer = new System.IO.StreamWriter(xmlPath))
-                {
-                    XmlSerializer serializer = new XmlSerializer(typeof(Settings));
-                    serializer.Serialize(writer, this);
-                }
-            }
-            catch
-            { }
-        }
+        [XmlElement("StandardStructureRoot")]
+        public string StandardStructureRoot = @"C:\ExampleRoot";
 
         public static Settings Load()
         {
-            Settings retVal = new Settings();
-
-
-            string codeFolder = Util.GetAssemblyPath();
-            string xmlPath = Path.Combine(codeFolder, "Settings.xml");
-
-            using (System.IO.StreamReader reader = new System.IO.StreamReader(xmlPath))
+            string folder = Util.GetAssemblyPath();
+            foreach (string name in new[] { "Settings.local.xml", "Settings.xml" })
             {
-                XmlSerializer serializer = new XmlSerializer(typeof(Settings));
-                retVal = (Settings)serializer.Deserialize(reader);
+                string path = Path.Combine(folder, name);
+                if (File.Exists(path))
+                {
+                    using (var reader = new StreamReader(path))
+                        return (Settings)new XmlSerializer(typeof(Settings)).Deserialize(reader);
+                }
             }
-
-
-            return retVal;
+            return new Settings(); // falls back to the placeholder
         }
     }
 
