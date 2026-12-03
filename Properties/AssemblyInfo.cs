@@ -12,3 +12,4 @@ using System.Reflection;
 [assembly: AssemblyCopyright("Copyright © 2026 Max van Orsouw")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
+[assembly: System.Runtime.Versioning.SupportedOSPlatform("windows7.0")]

@@ -41,12 +41,7 @@ namespace CONBIT.CreateProjectFolder
 
         public static string GetAssemblyPath()
         {
-            string prefix = "file:///";
-            string codebase = System.Reflection.Assembly.GetExecutingAssembly().CodeBase;
-            if (codebase.StartsWith(prefix))
-                codebase = codebase.Substring(prefix.Length);
-
-            return Path.GetDirectoryName(codebase);
+            return Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
         }
     }
 

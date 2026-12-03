@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
 
-[assembly: ApiVersion("18.0")]
+[assembly: ApiVersion("20.0")]
 [assembly: ExtensionId("1e7fb205-0d13-46d9-9d6c-6409b31782c5")]
 
 namespace CONBIT.CreateProjectFolder
